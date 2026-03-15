@@ -1,0 +1,14 @@
+{
+  "name": "newsfeed-api",
+  "transports": {
+    "http": {
+      "clientName": "fusion",
+      "url": "{{API_URL}}"
+    }
+  },
+  "environments": {
+    "aspire": {
+      "API_URL": "http://localhost:5103/graphql"
+    }
+  }
+}

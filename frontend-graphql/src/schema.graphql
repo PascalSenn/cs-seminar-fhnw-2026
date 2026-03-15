@@ -1,0 +1,125 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+"""The `DateTime` scalar type represents a date and time. `DateTime` expects timestamps to be formatted in accordance with the ISO-8601 standard."""
+scalar DateTime
+
+"""The node interface is implemented by entities that have a global unique identifier."""
+interface Node {
+  id: ID!
+}
+
+type Query {
+  """Fetches an object given its ID."""
+  node(id: ID!): Node
+
+  """The timeline of posts."""
+  timeline(
+    """Returns the first _n_ elements from the list."""
+    first: Int
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+  ): PostConnection
+
+  """List of all users."""
+  users(
+    first: Int
+    after: String
+  ): UsersConnection
+}
+
+type Mutation {
+  """Create a new post."""
+  createPost(input: CreatePostInput!): CreatePostPayload!
+
+  """Add a comment to a post."""
+  addComment(input: AddCommentInput!): AddCommentPayload!
+}
+
+type PostConnection {
+  edges: [PostEdge!]
+  pageInfo: PageInfo!
+}
+
+type PostEdge {
+  cursor: String!
+  node: Post!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+type Post implements Node {
+  id: ID!
+  text: String!
+  imageUrl: String
+  imageCaption: String
+  createdAt: DateTime!
+  author: User!
+  likes: [User!]!
+  comments(
+    first: Int
+    after: String
+  ): PostCommentsConnection
+}
+
+type PostCommentsConnection {
+  edges: [PostCommentsEdge!]
+  pageInfo: PageInfo!
+}
+
+type PostCommentsEdge {
+  cursor: String!
+  node: Comment!
+}
+
+type Comment implements Node {
+  id: ID!
+  text: String!
+  createdAt: DateTime!
+  author: User!
+  likeCount: Int!
+}
+
+type UsersConnection {
+  edges: [UsersEdge!]
+  pageInfo: PageInfo!
+}
+
+type UsersEdge {
+  cursor: String!
+  node: User!
+}
+
+type User implements Node {
+  id: ID!
+  name: String!
+  avatar: String!
+}
+
+input CreatePostInput {
+  authorId: Int!
+  text: String!
+  imageUrl: String
+  imageCaption: String
+}
+
+type CreatePostPayload {
+  post: Post
+}
+
+input AddCommentInput {
+  postId: Int!
+  authorId: Int!
+  text: String!
+}
+
+type AddCommentPayload {
+  comment: Comment
+}

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <Sdk Name="Aspire.AppHost.Sdk" Version="13.0.2"/>
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <IsAspireHost>true</IsAspireHost>
+        <UserSecretsId>csseminar-apphost-dev</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Aspire.Hosting.AppHost"/>
+        <PackageReference Include="Aspire.Hosting.PostgreSQL"/>
+        <PackageReference Include="Aspire.Hosting.JavaScript"/>
+        <PackageReference Include="HotChocolate.Fusion.Aspire" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Gateway\CsSeminar.Gateway.csproj"/>
+        <ProjectReference Include="..\SourceSchemas\Users\CsSeminar.Users.csproj"/>
+        <ProjectReference Include="..\SourceSchemas\Newsfeed\CsSeminar.Newsfeed.csproj"/>
+    </ItemGroup>
+
+</Project>

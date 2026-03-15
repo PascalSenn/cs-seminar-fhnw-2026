@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <ItemGroup Condition="'$(ImplicitUsings)' == 'enable'">
+        <Using Include="CsSeminar.Newsfeed"/>
+        <Using Include="CsSeminar.Newsfeed.Data"/>
+        <Using Include="CsSeminar.Newsfeed.Posts.Models"/>
+        <Using Include="CsSeminar.Newsfeed.Posts.Types"/>
+        <Using Include="CsSeminar.Newsfeed.Posts.Data"/>
+        <Using Include="CsSeminar.Newsfeed.Comments.Models"/>
+        <Using Include="CsSeminar.Newsfeed.Comments.Types"/>
+        <Using Include="CsSeminar.Newsfeed.Comments.Data"/>
+        <Using Include="CsSeminar.Newsfeed.Likes.Models"/>
+        <Using Include="CsSeminar.Newsfeed.Likes.Data"/>
+        <Using Include="CsSeminar.Newsfeed.Timeline.Types"/>
+        <Using Include="CsSeminar.Newsfeed.Federation"/>
+        <Using Include="CsSeminar.Newsfeed.Properties"/>
+        <Using Include="Microsoft.EntityFrameworkCore"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="HotChocolate.AspNetCore"/>
+        <PackageReference Include="HotChocolate.AspNetCore.CommandLine"/>
+        <PackageReference Include="HotChocolate.Data.EntityFramework"/>
+        <PackageReference Include="HotChocolate.Diagnostics"/>
+        <PackageReference Include="HotChocolate.Types.Analyzers">
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Defaults\ServiceDefaults\CsSeminar.ServiceDefaults.csproj"/>
+        <ProjectReference Include="..\..\Defaults\SourceSchemaDefaults\CsSeminar.SourceSchemaDefaults.csproj"/>
+    </ItemGroup>
+
+</Project>

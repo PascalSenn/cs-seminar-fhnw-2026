@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AppHost/CsSeminar.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/src/Defaults/">
+    <Project Path="src/Defaults/ServiceDefaults/CsSeminar.ServiceDefaults.csproj" />
+    <Project Path="src/Defaults/SourceSchemaDefaults/CsSeminar.SourceSchemaDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/CsSeminar.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/src/SourceSchemas/">
+    <Project Path="src/SourceSchemas/Users/CsSeminar.Users.csproj" />
+    <Project Path="src/SourceSchemas/Newsfeed/CsSeminar.Newsfeed.csproj" />
+  </Folder>
+</Solution>
